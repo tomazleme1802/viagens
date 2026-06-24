@@ -14,6 +14,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/viagens")
+public class ViagemController {
 
     @Autowired
     private ViagemService service;
@@ -49,7 +50,7 @@ import java.util.List;
     }
 
 
-    @PaperMapping("/{id}/status")
+    @PatchMapping("/{id}/status")
     public ResponseEntity<ViagemResponseDTO> atualizarStatus(@PathVariable Long id, @RequestParam StatusViagem status) {
         // @RequestParam: Pega o valor enviado na URL (ex: ?status=CONCLUIDA)
         ViagemResponseDTO viagemAtualizada = service.atualizarStatus(id, status);
